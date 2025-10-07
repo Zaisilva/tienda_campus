@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e40af">
+    <title>Tienda Campus</title>
+    <link rel="manifest" href="manifest.json">
+    
+</head>
+<body>
+    <div class="status" id="status">En línea</div>
+
+    <header>
+        <h1>Tienda Campus</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#papeleria" onclick="cargarCategoria('papeleria')">📝 Papelería</a></li>
+            <li><a href="#electronica" onclick="cargarCategoria('electronica')">💻 Electrónica</a></li>
+            <li><a href="#snacks" onclick="cargarCategoria('snacks')">🍿 Snacks</a></li>
+        </ul>
+    </nav>
+
+
+    <footer>
+        <p><strong>Universidad XYZ – Tienda Campus 2025</strong></p>
+    </footer>
+
+    <script>
+  
+        const productosData = {
+            papeleria: [
+                { nombre: "Cuaderno", precio: "$20.00" },
+                { nombre: "Goma", precio: "$10.00" },
+                { nombre: "Lapiz", precio: "$6.00" }
+            ]
+        };
+
+        function cargarProductos(categoria = 'papeleria') {
+            const container = document.getElementById('productos-container');
+            const productos = productosData[categoria];
+            
+            container.innerHTML = '';
+            
+            productos.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'producto-card';
+                card.innerHTML = `
+                    <div class="producto-nombre">${producto.nombre}</div>
+                    <div class="producto-precio">${producto.precio}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function cargarCategoria(categoria) {
+            cargarProductos(categoria);
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registrado:', reg.scope))
+                    .catch(err => console.error('Error al registrar Service Worker:', err));
+            });
+        }
+
+        function actualizarEstado() {
+            const status = document.getElementById('status');
+            if (navigator.onLine) {
+                status.textContent = 'En línea';
+                status.classList.remove('offline');
+            } else {
+                status.textContent = 'Modo offline';
+                status.classList.add('offline');
+            }
+        }
+        window.addEventListener('online', actualizarEstado);
+        window.addEventListener('offline', actualizarEstado);
+
+        cargarProductos('papeleria');
+    </script>
+</body>
+</html>
